@@ -1,0 +1,14 @@
+{
+	"node": "@scriptmasterlabs/n8n-nodes-crawldiff.crawlDiff",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Data & Storage", "Development"],
+	"resources": {
+		"primaryDocumentation": [
+			{ "url": "https://mcp-x402.onrender.com/v1/crawldiff/contract" }
+		],
+		"credentialDocumentation": [
+			{ "url": "https://squeezeos-api.onrender.com/api/efuel/info" }
+		]
+	}
+}

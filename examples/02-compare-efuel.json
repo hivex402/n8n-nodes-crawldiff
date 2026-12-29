@@ -1,0 +1,48 @@
+{
+  "name": "CrawlDiff - compare snapshots with EFUEL",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "t1",
+      "name": "When clicking Test workflow",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "compareSnapshots",
+        "previous": "[{\"url\":\"https://example.com/\",\"content\":\"# Example\\nOld text\"}]",
+        "current": "[{\"url\":\"https://example.com/\",\"content\":\"# Example\\nNew text\"}]",
+        "outputMode": "text-delta",
+        "maxEfuel": 0.2
+      },
+      "id": "c1",
+      "name": "CrawlDiff",
+      "type": "@scriptmasterlabs/n8n-nodes-crawldiff.crawlDiff",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ],
+      "notes": "Add your EFUEL credential first. Max EFUEL 0.2 = pulse only."
+    }
+  ],
+  "connections": {
+    "When clicking Test workflow": {
+      "main": [
+        [
+          {
+            "node": "CrawlDiff",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {}
+}

@@ -1,0 +1,73 @@
+{
+  "name": "@scriptmasterlabs/n8n-nodes-crawldiff",
+  "version": "0.1.0",
+  "description": "n8n community node for CrawlDiff: compare two snapshots from any crawler and get only what changed, paid from prepaid EFUEL credit",
+  "license": "MIT",
+  "author": {
+    "name": "Script Master Labs LLC",
+    "email": "bubbie@scriptmasterlabs.com"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "npm@10.9.4",
+  "scripts": {
+    "build": "n8n-node build",
+    "build:tsc": "tsc -p tsconfig.json",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "test": "npm run build && node --test tests/crawldiff.test.js tests/node.test.js",
+    "release": "n8n-node release",
+    "dev": "n8n-node dev",
+    "build:watch": "tsc --watch",
+    "prepublishOnly": "n8n-node prerelease"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.tsbuildinfo",
+    "examples"
+  ],
+  "keywords": [
+    "n8n-community-node-package",
+    "crawldiff",
+    "diff",
+    "markdown",
+    "x402",
+    "efuel",
+    "change-detection"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/EfuelApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/CrawlDiff/CrawlDiff.node.js"
+    ],
+    "strict": true
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "1.6.4",
+    "eslint": "9.29.0",
+    "n8n-workflow": "3.6.2",
+    "prettier": "^3.6.2",
+    "release-it": "^21.3.0",
+    "typescript": "5.9.3"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "homepage": "https://github.com/hivex402/n8n-nodes-crawldiff#readme",
+  "dependencies": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hivex402/n8n-nodes-crawldiff.git"
+  },
+  "bugs": {
+    "url": "https://github.com/hivex402/n8n-nodes-crawldiff/issues"
+  }
+}
